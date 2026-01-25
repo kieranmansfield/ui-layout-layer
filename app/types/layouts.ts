@@ -16,6 +16,7 @@ export interface GridLayers {
 export interface GridPresetsItem {
   colStart: number | ResponsiveValue<number>
   colSpan: number | ResponsiveValue<number>
+  rowStart?: number | ResponsiveValue<number>
   rowSpan?: number
 }
 

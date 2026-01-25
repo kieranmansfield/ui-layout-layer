@@ -61,13 +61,13 @@ const { as = 'div', preset, align, justify, z, layer, bleed, aspect } = props
 
 // Get preset configuration if preset prop is provided
 const { getPreset } = useGridConfig()
-const presetConfig = computed(() => (preset ? getPreset(preset) : {}))
+const presetConfig = computed(() => (preset ? getPreset(preset) : undefined))
 
 // Merge preset values with explicit props (explicit props take precedence)
-const colStart = computed(() => props.colStart ?? presetConfig.value.colStart)
-const colSpan = computed(() => props.colSpan ?? presetConfig.value.colSpan ?? 1)
-const rowStart = computed(() => props.rowStart ?? presetConfig.value.rowStart)
-const rowSpan = computed(() => props.rowSpan ?? presetConfig.value.rowSpan ?? 1)
+const colStart = computed(() => props.colStart ?? presetConfig.value?.colStart)
+const colSpan = computed(() => props.colSpan ?? presetConfig.value?.colSpan ?? 1)
+const rowStart = computed(() => props.rowStart ?? presetConfig.value?.rowStart)
+const rowSpan = computed(() => props.rowSpan ?? presetConfig.value?.rowSpan ?? 1)
 
 const layerZIndex: Record<LayerName, number> = {
   back: 0,

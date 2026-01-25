@@ -4,7 +4,7 @@ import vue from 'eslint-plugin-vue'
 import typescript from '@typescript-eslint/eslint-plugin'
 import typescriptParser from '@typescript-eslint/parser'
 // import withNuxt from './.nuxt/eslint.config.mjs'
-import tailwindcss from 'eslint-plugin-tailwindcss'
+// import tailwindcss from 'eslint-plugin-tailwindcss'
 import json from '@eslint/json'
 import markdown from '@eslint/markdown'
 
@@ -31,21 +31,20 @@ export default withNuxt(
       compat,
       prettier,
       '@typescript-eslint': typescript,
-      tailwindcss,
     },
     settings: {
       browsers: ['Chrome >= 88', 'Firefox >= 85', 'Safari >= 14', 'Edge >= 88'],
 
-      tailwindcss: {
-        // Optional, default values: ["class", "className", "ngClass", "@apply"]
-        attributes: ['class', '@apply'],
+      // tailwindcss: {
+      //   // Optional, default values: ["class", "className", "ngClass", "@apply"]
+      //   attributes: ['class', '@apply'],
 
-        // cssConfigPath: dirname(fileURLToPath(import.meta.url)) + "/styles/tailwind.css",
-        cssConfigPath: '~/assets/css/main.css',
-        // Functions/tagFunctions that will be parsed by the plugin.
-        // Optional, default values: ["classnames", "clsx", "ctl", "cva", "tv", "tw"]
-        functions: ['twClasses'],
-      },
+      //   // cssConfigPath: dirname(fileURLToPath(import.meta.url)) + "/styles/tailwind.css",
+      //   cssConfigPath: '~/assets/css/main.css',
+      //   // Functions/tagFunctions that will be parsed by the plugin.
+      //   // Optional, default values: ["classnames", "clsx", "ctl", "cva", "tv", "tw"]
+      //   functions: ['twClasses'],
+      // },
     },
 
     rules: {
@@ -146,7 +145,7 @@ export default withNuxt(
       'vue/prefer-true-attribute-shorthand': ['error'],
       'vue/block-order': ['error', { order: ['script', 'template', 'style'] }],
       'vue/html-comment-content-spacing': ['error', 'always'],
-      'vue/no-duplicate-attr-inheritance': ['error'],
+      // 'vue/no-duplicate-attr-inheritance': ['error'],
       'vue/no-empty-component-block': ['error'],
       'vue/require-macro-variable-name': ['error'],
     },

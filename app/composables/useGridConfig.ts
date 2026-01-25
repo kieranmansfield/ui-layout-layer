@@ -1,29 +1,27 @@
-/**
- * useGridConfig - Access Swiss Grid System configuration
- *
- * Provides access to grid presets and configuration from app.config.ts
- *
- * @returns {Object} Grid configuration and utilities
- * @returns {ComputedRef} config - Full grid configuration
- * @returns {Function} getPreset - Get preset by name
- * @returns {ComputedRef} layers - Z-index layer definitions
- *
- * @example
- * const { getPreset, layers } = useGridConfig()
- * const heroPreset = getPreset('hero')
- * const frontLayerZ = layers.value.front
- */
-export function useGridConfig() {
-  const appConfig = useAppConfig()
-  const gridConfig = computed(() => appConfig.ui.grid)
+import type { GridConfig, GridPresetsItem } from '#layers/layout/app/types/layouts'
 
-  const getPreset = (name: string) => {
-    return gridConfig.value.presets?.[name] || {}
+interface LayoutLayerConfig {
+  layoutLayer?: {
+    name?: string
+    ui?: {
+      grid?: GridConfig
+    }
+  }
+}
+
+export function useGridConfig() {
+  const appConfig = useAppConfig() as LayoutLayerConfig
+  const gridConfig = computed(() => appConfig.layoutLayer?.ui?.grid)
+
+  const getPreset = (name: string): GridPresetsItem | undefined => {
+    const presets = gridConfig.value?.presets
+    if (!presets) return undefined
+    return presets[name as keyof typeof presets]
   }
 
   return {
     config: gridConfig,
     getPreset,
-    layers: computed(() => gridConfig.value.layers),
+    layers: computed(() => gridConfig.value?.layers),
   }
 }

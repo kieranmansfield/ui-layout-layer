@@ -1,5 +1,9 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  $meta: {
+    name: 'layout',
+  },
+
   modules: [
     '@nuxt/eslint',
     '@nuxt/ui',
@@ -11,11 +15,11 @@ export default defineNuxtConfig({
   //   enabled: true
   // },
 
-  // css: ['~/assets/css/main.css'],
+  css: ['#layers/layout/app/assets/css/main.css'],
 
-  routeRules: {
-    '/': { prerender: true },
-  },
+  // routeRules: {
+  //   '/': { prerender: true },
+  // },
 
   compatibilityDate: '2026-01-20',
 
