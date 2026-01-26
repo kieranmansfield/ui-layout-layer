@@ -40,6 +40,44 @@ export default defineAppConfig({
             colStart: { default: 1, md: 5, lg: 5 },
             colSpan: { default: 6, md: 8, lg: 14 },
           },
+
+          // 50/50 vertical split (stacks on mobile)
+          splitLeft: {
+            colStart: 1,
+            colSpan: { default: 6, md: 6, lg: 9 },
+            rowSpan: 12,
+          },
+          splitRight: {
+            colStart: { default: 1, md: 7, lg: 10 },
+            colSpan: { default: 6, md: 6, lg: 9 },
+            rowSpan: 12,
+          },
+
+          // 25/75 split (stacks on mobile)
+          quarterLeft: {
+            colStart: 1,
+            colSpan: { default: 6, md: 3, lg: 5 },
+            rowSpan: 12,
+          },
+          threeQuarterRight: {
+            colStart: { default: 1, md: 4, lg: 6 },
+            colSpan: { default: 6, md: 9, lg: 13 },
+            rowSpan: 12,
+          },
+
+          // Horizontal 50/50 split (100vw × 50vh each)
+          halfTop: {
+            colStart: 1,
+            colSpan: { default: 6, md: 12, lg: 18 },
+            rowStart: 1,
+            rowSpan: 6,
+          },
+          halfBottom: {
+            colStart: 1,
+            colSpan: { default: 6, md: 12, lg: 18 },
+            rowStart: 7,
+            rowSpan: 6,
+          },
         },
       },
     },
