@@ -7,18 +7,30 @@
  * Child GridItem elements position themselves on these inherited grid lines.
  *
  * @prop {boolean} fullHeight - Optional min-height safety net
+ * @prop {boolean} fullWidth - Break outside the grid gutters for edge-to-edge content
  */
 interface Props {
   fullHeight?: boolean
+  fullWidth?: boolean
 }
 
 withDefaults(defineProps<Props>(), {
   fullHeight: false,
+  fullWidth: false,
 })
 </script>
 
 <template>
-  <section class="basesection" :class="{ 'min-h-svh': fullHeight }">
+  <section class="basesection" :class="{ 'min-h-svh': fullHeight, 'section-bleed': fullWidth }">
     <slot />
   </section>
 </template>
+
+<style scoped>
+.section-bleed {
+  --bleed: var(--grid-padding, clamp(1rem, 2.5vw, 2rem));
+  margin-inline: calc(-1 * var(--bleed));
+  width: calc(100% + 2 * var(--bleed));
+  max-width: none;
+}
+</style>
